@@ -1,7 +1,8 @@
 module Shiplog
   class ChangelogsController < PublicController
+    include PageNumber
+
     PER_PAGE = 30
-    MAX_PAGE = 100_000
     MIN_FILTER_AREAS = 2
 
     before_action :set_area, only: :show
@@ -63,10 +64,6 @@ module Shiplog
       return unless Shiplog.config.changelog_search && params[:q].is_a?(String)
 
       Entry.search_terms(params[:q]).join(" ").presence
-    end
-
-    def page_number
-      Integer(params[:page].to_s, 10, exception: false).to_i.clamp(1, MAX_PAGE)
     end
   end
 end
