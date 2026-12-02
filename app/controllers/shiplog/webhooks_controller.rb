@@ -107,15 +107,11 @@ module Shiplog
         .select(&:first).uniq
     end
 
+    # The issue in the payload's repository (the sub-issue for parent_issue_* actions, else the parent) and the other one, whose repository is in "<other>_repo".
     def sub_issue_targets(payload)
-      here = payload.dig("repository", "full_name")
-      if payload["action"].to_s.start_with?("parent_issue")
-        [ [ here, "issue", payload.dig("sub_issue", "number") ],
-          [ payload.dig("parent_issue_repo", "full_name"), "issue", payload.dig("parent_issue", "number") ] ]
-      else
-        [ [ here, "issue", payload.dig("parent_issue", "number") ],
-          [ payload.dig("sub_issue_repo", "full_name"), "issue", payload.dig("sub_issue", "number") ] ]
-      end
+      own, other = payload["action"].to_s.start_with?("parent_issue") ? %w[sub_issue parent_issue] : %w[parent_issue sub_issue]
+      [ [ payload.dig("repository", "full_name"), "issue", payload.dig(own, "number") ],
+        [ payload.dig("#{other}_repo", "full_name"), "issue", payload.dig(other, "number") ] ]
     end
   end
 end
