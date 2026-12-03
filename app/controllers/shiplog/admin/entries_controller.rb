@@ -1,8 +1,9 @@
 module Shiplog
   module Admin
     class EntriesController < ApplicationController
+      include PageNumber
+
       PER_PAGE = 50
-      MAX_PAGE = 100_000
 
       before_action :set_entry, only: %i[edit update]
 
@@ -59,10 +60,6 @@ module Shiplog
       def entry_params
         permitted = params.expect(entry: %i[title body released_on changelog_kind area_id])
         @entry.announcement? ? permitted.slice(:title, :body) : permitted
-      end
-
-      def page_number
-        Integer(params[:page].to_s, 10, exception: false).to_i.clamp(1, MAX_PAGE)
       end
     end
   end

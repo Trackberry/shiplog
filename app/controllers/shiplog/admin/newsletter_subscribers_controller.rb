@@ -4,8 +4,9 @@ module Shiplog
     # own): counts per locale and status, a searchable paginated list, removal, and a CSV export (.csv, the
     # search applied; cells that look like formulas are neutralised, see Newsletter::Csv).
     class NewsletterSubscribersController < ApplicationController
+      include PageNumber
+
       PER_PAGE = 100
-      MAX_PAGE = 100_000
 
       before_action :require_newsletter
 
@@ -37,10 +38,6 @@ module Shiplog
 
       def require_newsletter
         head :not_found unless Shiplog.newsletter?
-      end
-
-      def page_number
-        Integer(params[:page].to_s, 10, exception: false).to_i.clamp(1, MAX_PAGE)
       end
     end
   end
