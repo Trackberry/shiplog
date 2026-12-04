@@ -62,6 +62,11 @@ class Shiplog::Admin::InboxFiltersTest < ActionDispatch::IntegrationTest
     assert_redirected_to "#{ADMIN}/?kind=change"
   end
 
+  test "a page past the cap is clamped to PageNumber::MAX_PAGE" do
+    post "#{ADMIN}/entries/#{shiplog_entries(:csv_change_draft).id}/approval?status=draft&kind=change&page=#{Shiplog::PageNumber::MAX_PAGE + 1}"
+    assert_redirected_to "#{ADMIN}/?kind=change&page=#{Shiplog::PageNumber::MAX_PAGE}&status=draft"
+  end
+
   test "the Referer is never used for the redirect" do
     entry = shiplog_entries(:csv_change_draft)
     post "#{ADMIN}/entries/#{entry.id}/approval", headers: { "Referer" => "https://evil.example/" }
