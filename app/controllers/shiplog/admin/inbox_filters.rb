@@ -6,8 +6,6 @@ module Shiplog
     module InboxFilters
       extend ActiveSupport::Concern
 
-      MAX_PAGE = 100_000
-
       included do
         helper_method :inbox_filter_params
       end
@@ -48,7 +46,7 @@ module Shiplog
 
         def inbox_page
           page = Integer(params[:page].to_s, 10, exception: false)
-          page.clamp(1, MAX_PAGE) if page&.positive?
+          page.clamp(1, PageNumber::MAX_PAGE) if page&.positive?
         end
     end
   end
