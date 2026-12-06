@@ -8,9 +8,9 @@ module Shiplog
   class TranslateEntryJob < ApplicationJob
     ATTEMPTS = 3
 
-    retry_on StandardError, attempts: ATTEMPTS, wait: :polynomially_longer do |job, error|
+    retry_then_give_up(ATTEMPTS) do |job|
       entry, locale = job.arguments
-      Rails.logger.error("[shiplog] Giving up translating entry #{entry.try(:id)} into #{locale} after #{ATTEMPTS} attempts: #{error.class}: #{error.message}")
+      "translating entry #{entry.try(:id)} into #{locale}"
     end
     # Declared after retry_on, which makes it win: an entry deleted since the job was enqueued is not an error.
     discard_on ActiveJob::DeserializationError, ActiveRecord::RecordNotFound

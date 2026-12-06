@@ -12,9 +12,7 @@ module Shiplog
     ATTEMPTS = 3
     EVENT = "announcement_approved.shiplog".freeze
 
-    retry_on StandardError, attempts: ATTEMPTS, wait: :polynomially_longer do |job, error|
-      Rails.logger.error("[shiplog] Giving up announcing entry #{job.arguments.first.try(:id)} after #{ATTEMPTS} attempts: #{error.class}: #{error.message}")
-    end
+    retry_then_give_up(ATTEMPTS) { |job| "announcing entry #{job.arguments.first.try(:id)}" }
     discard_on ActiveJob::DeserializationError, ActiveRecord::RecordNotFound
 
     def perform(entry, force: false)

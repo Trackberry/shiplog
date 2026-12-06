@@ -9,9 +9,7 @@ module Shiplog
   class TranslateAreaJob < ApplicationJob
     ATTEMPTS = 3
 
-    retry_on StandardError, attempts: ATTEMPTS, wait: :polynomially_longer do |job, error|
-      Rails.logger.error("[shiplog] Giving up translating area #{job.arguments.first.try(:id)} after #{ATTEMPTS} attempts: #{error.class}: #{error.message}")
-    end
+    retry_then_give_up(ATTEMPTS) { |job| "translating area #{job.arguments.first.try(:id)}" }
     # Declared after retry_on, which makes it win: an area deleted since the job was enqueued is not an error.
     discard_on ActiveJob::DeserializationError, ActiveRecord::RecordNotFound
 
