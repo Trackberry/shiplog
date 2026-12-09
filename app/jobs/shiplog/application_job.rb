@@ -18,5 +18,16 @@ module Shiplog
 
       retry_job wait_until: error.reset_at + 1.second
     end
+
+    private
+      # Runs the block for one repository: a rate limit stops the job (retried by the rescue_from above), any other
+      # error is reported and the job goes on with the next repository.
+      def isolating_repository(repository)
+        yield
+      rescue Github::RateLimited
+        raise
+      rescue StandardError => error
+        Rails.error.report(error, handled: true, context: { repository: repository.full_name })
+      end
   end
 end
