@@ -9,7 +9,8 @@ module Shiplog
     def perform
       client = Github::Client.new
       Shiplog.config.repository_names.each do |full_name|
-        scan(Repository.find_or_create_by!(full_name:), client)
+        repository = Repository.find_or_create_by!(full_name:)
+        isolating_repository(repository) { scan(repository, client) }
       end
       Drafter.call
     end
@@ -25,10 +26,6 @@ module Shiplog
           draft_changes(ChangeCandidates.new(repository:, since:, before: started_at).to_a)
         end
         repository.update!(changes_scanned_at: window_end(repository, started_at, since))
-      rescue Github::RateLimited
-        raise
-      rescue StandardError => error
-        Rails.error.report(error, handled: true, context: { repository: repository.full_name })
       end
 
       # Pull requests of this window that await upgrade detection are held back by ChangeCandidates, so the window
