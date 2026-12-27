@@ -128,7 +128,7 @@ class Shiplog::ChangelogFeedsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "the feed renders under another locale without translation-missing text" do
-    with_extra_locale(:fr) do
+    with_extra_locale(:it) do
       get "/changelog.atom"
       assert_response :ok
       assert_no_match(/translation[ _]missing/i, response.body)

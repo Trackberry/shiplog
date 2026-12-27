@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 (2026-12-27)
 
 ### Added
 
-- French texts: `config/locales/fr.yml` (formal "vous") translates every `shiplog.*` key, public and admin, with its month names and date order (`2 octobre 2026`). A host with `fr` in `I18n.available_locales` gets them with no setup; override any key in your own locale files.
+- French texts: `config/locales/fr.yml` (formal "vous") translates every `shiplog.*` key, public and admin, with its month names and date order (`2 octobre 2026`). The first of a month prints as "1 octobre", not "1er octobre", which a date format cannot write. A host with `fr` in `I18n.available_locales` gets them with no setup; override any key in your own locale files.
 
 ### Upgrading
 
