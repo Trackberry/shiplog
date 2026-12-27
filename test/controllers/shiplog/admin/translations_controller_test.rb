@@ -6,7 +6,7 @@ class Shiplog::Admin::TranslationsControllerTest < ActionDispatch::IntegrationTe
   ADMIN = "/admin/shiplog".freeze
 
   setup do
-    Shiplog.config.locales = [ :es, :fr ]
+    Shiplog.config.locales = [ :es, :it ]
     Shiplog.config.rewriter = ->(_prompt) { "{}" }
     @entry = shiplog_entries(:dark_mode_feature)
   end
@@ -36,7 +36,7 @@ class Shiplog::Admin::TranslationsControllerTest < ActionDispatch::IntegrationTe
       assert_select "input[type=submit][value=?]", "Save"
     end
     assert_select section(:es) + " .shiplog-badge", text: "Up to date"
-    assert_select section(:fr), 1
+    assert_select section(:it), 1
   end
 
   test "a locale without a translation is marked missing, and its form is empty" do
@@ -123,12 +123,12 @@ class Shiplog::Admin::TranslationsControllerTest < ActionDispatch::IntegrationTe
   end
 
   test "the edit form does not take the translation's digest or flag" do
-    patch "#{ADMIN}/entries/#{@entry.id}/translations/es", params: { translation: { title: "x", body: "y", source_digest: "forged", edited_by_admin: "0", locale: "fr" } }
+    patch "#{ADMIN}/entries/#{@entry.id}/translations/es", params: { translation: { title: "x", body: "y", source_digest: "forged", edited_by_admin: "0", locale: "it" } }
 
     translation = @entry.translations.find_by!(locale: "es")
     assert_equal @entry.translation_source_digest, translation.source_digest
     assert translation.edited_by_admin
-    assert_equal 0, @entry.translations.where(locale: "fr").count
+    assert_equal 0, @entry.translations.where(locale: "it").count
   end
 
   test "Retranslate enqueues a forced job for the locale and keeps the inbox filters" do
@@ -180,19 +180,19 @@ class Shiplog::Admin::TranslationsControllerTest < ActionDispatch::IntegrationTe
   end
 
   test "the admin renders and saves for a locale outside available_locales under a host that switches locale from params[:locale]" do
-    assert_not_includes I18n.available_locales, :fr
-    @entry.translations.create!(locale: "fr", title: "Mode sombre", body: "Texte", source_digest: @entry.translation_source_digest)
+    assert_not_includes I18n.available_locales, :it
+    @entry.translations.create!(locale: "it", title: "Modalità scura", body: "Testo", source_digest: @entry.translation_source_digest)
 
     get "#{ADMIN}/entries/#{@entry.id}/edit"
     assert_response :ok
-    assert_select "#{section(:fr)} form[action=?]", "#{ADMIN}/entries/#{@entry.id}/translations/fr"
+    assert_select "#{section(:it)} form[action=?]", "#{ADMIN}/entries/#{@entry.id}/translations/it"
 
-    patch "#{ADMIN}/entries/#{@entry.id}/translations/fr", params: { translation: { title: "Mode nuit", body: "Un thème sombre." } }
+    patch "#{ADMIN}/entries/#{@entry.id}/translations/it", params: { translation: { title: "Modalità notte", body: "Un tema scuro." } }
     assert_redirected_to "#{ADMIN}/entries/#{@entry.id}/edit"
-    assert_equal "Mode nuit", @entry.translations.find_by!(locale: "fr").title
+    assert_equal "Modalità notte", @entry.translations.find_by!(locale: "it").title
 
-    assert_enqueued_with(job: Shiplog::TranslateEntryJob, args: [ @entry, :fr, { force: true } ]) do
-      post "#{ADMIN}/entries/#{@entry.id}/translations/fr/retranslation"
+    assert_enqueued_with(job: Shiplog::TranslateEntryJob, args: [ @entry, :it, { force: true } ]) do
+      post "#{ADMIN}/entries/#{@entry.id}/translations/it/retranslation"
     end
   end
 

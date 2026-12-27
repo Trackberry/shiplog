@@ -1,0 +1,370 @@
+# Textes de Shiplog en français (vouvoiement). Une application hôte peut remplacer chaque clé dans ses propres fichiers de langue.
+fr:
+  activerecord:
+    attributes:
+      shiplog/entry:
+        changelog_kind: Catégorie
+  # Les noms des mois qu’utilisent les formats de date de Shiplog (rails-i18n les fournit aussi, à l’identique).
+  date:
+    month_names: [~, janvier, février, mars, avril, mai, juin, juillet, août, septembre, octobre, novembre, décembre]
+  shiplog:
+    columns:
+      in_progress: En cours
+      coming_soon: Bientôt
+      later: Plus tard
+      in_progress_description: Ce que nous développons en ce moment
+      coming_soon_description: La suite prévue
+      later_description: Dans notre radar
+    categories:
+      feature: Nouveau
+      change: Amélioré
+      announcement: Bilan du mois
+    empty: Rien pour l’instant
+    date_format: "%-d %B %Y"
+    roadmap:
+      title: Feuille de route
+      lede: Ce sur quoi nous travaillons et ce qui vient ensuite.
+      parts:
+        one: Comprend %{count} partie
+        other: Comprend %{count} parties
+      shipped_heading: Livré récemment
+      shipped_date_format: "%-d %B"
+      full_changelog: Voir toutes les nouveautés
+      footnote: ""
+      suggest: Suggérer une fonctionnalité
+    switcher:
+      label: Actualités du produit
+      roadmap: Feuille de route
+      changelog: Nouveautés
+    changelog:
+      title: Nouveautés
+      lede: Les nouvelles fonctionnalités et les améliorations, à mesure qu’elles sortent.
+      pagination:
+        label: Pagination
+        older: Plus anciennes
+        newer: Plus récentes
+      search:
+        label: Rechercher dans les nouveautés
+        submit: Rechercher
+        summary:
+          one: "%{count} résultat pour « %{query} »"
+          other: "%{count} résultats pour « %{query} »"
+        clear: Effacer la recherche
+        empty: Aucune entrée ne correspond à « %{query} ».
+      areas:
+        label: Filtrer par domaine
+        all: Tous
+    permalink:
+      title: "%{title} · %{changelog}"
+      back: "← Retour aux nouveautés"
+      nav_label: Autres nouveautés
+      newer: "← Plus récente : %{title}"
+      older: 'Plus ancienne : %{title} →'
+    announcements:
+      read: Lire le bilan de %{month}
+      back: "← Retour aux nouveautés"
+      skeleton:
+        features: Nouveautés
+        also_improved: Également améliorés
+    feed:
+      title_with_product: Nouveautés de %{product}
+      link_title: Nouveautés (Atom)
+      subscribe: S’abonner (Atom)
+    newsletter:
+      title: Newsletter
+      product: Actualités du produit
+      back: "← Retour aux nouveautés"
+      form:
+        title: Recevez le bilan mensuel par e-mail
+        hint: Un e-mail par mois, pas plus. Désabonnement à tout moment.
+        email_label: Adresse e-mail
+        email_placeholder: vous@exemple.com
+        submit: S’abonner
+        trap_label: Laissez ce champ vide
+        invalid_email: Saisissez une adresse e-mail valide.
+      sent:
+        heading: Consultez votre boîte de réception
+        text: Nous vous avons envoyé un lien pour confirmer votre abonnement. Ouvrez-le pour commencer à recevoir le bilan mensuel. Si rien n’arrive d’ici quelques minutes, regardez dans vos courriers indésirables.
+      confirm:
+        heading: Confirmez votre abonnement
+        text: Cliquez sur le bouton pour recevoir le bilan mensuel à l’adresse %{email}.
+        button: Confirmer
+        done_heading: Abonnement confirmé
+        done_text: Le bilan mensuel arrivera à l’adresse %{email}. Vous pouvez changer de langue ou vous désabonner à tout moment depuis vos préférences.
+      preferences:
+        heading: Votre abonnement
+        email: E-mail
+        status: Statut
+        statuses:
+          pending: En attente de confirmation
+          confirmed: Abonnement actif
+          unsubscribed: Désabonnement effectué
+        language: Langue
+        save: Enregistrer
+        saved: Préférences enregistrées.
+        unsubscribe: Se désabonner
+        unsubscribed: Votre désabonnement est effectif.
+        resubscribe: Se réabonner
+        resubscribed: Votre abonnement est de nouveau actif.
+        delete: Supprimer mes données
+        delete_help: La suppression de vos données efface entièrement votre adresse de nos fichiers, y compris la trace de votre désabonnement.
+        deleted_heading: Vos données ont été supprimées
+        deleted_text: Votre adresse e-mail n’est plus conservée. Vous pouvez vous réabonner à tout moment depuis la page des nouveautés.
+      unsubscribe:
+        heading: Se désabonner
+        text: Ne plus recevoir le bilan mensuel à l’adresse %{email} ?
+        button: Se désabonner
+        done_heading: Désabonnement effectué
+        done_text: L’adresse %{email} ne recevra plus le bilan mensuel.
+      invalid:
+        heading: Ce lien n’est pas valide
+        text: Il a peut-être expiré ou déjà été utilisé. Réabonnez-vous depuis la page des nouveautés pour en recevoir un autre.
+      rate_limited:
+        heading: Trop de tentatives
+        text: Veuillez réessayer dans une heure.
+      mail:
+        view_in_browser: Voir dans le navigateur
+        changelog_button: Voir toutes les nouveautés
+        highlight_button: Voir comment ça marche
+        reason: Vous recevez cet e-mail parce que vous avez souscrit au bilan mensuel de %{product}.
+        unsubscribe: Se désabonner
+        preferences: Préférences
+        confirm_subject: Confirmez votre abonnement à la newsletter de %{product}
+        confirm_heading: Encore une étape
+        confirm_intro: Confirmez que vous souhaitez recevoir le bilan mensuel de %{product} à l’adresse %{email}.
+        confirm_button: Confirmer mon abonnement
+        confirm_expiry: 'Le lien est valable 7 jours. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : rien n’est envoyé sans confirmation.'
+        confirm_link_text: 'Ou copiez ce lien :'
+    admin:
+      newsletter:
+        title: Newsletter
+        help: Les visiteurs qui se sont abonnés via le formulaire de la page des nouveautés. Vos propres utilisateurs (config.newsletter_recipients) ne figurent pas ici.
+        total: Total
+        search: Rechercher
+        search_placeholder: Rechercher par e-mail
+        clear: Effacer
+        export: Télécharger en CSV
+        remove: Retirer
+        removed: 'Adresse retirée : %{email}.'
+        empty: Aucun abonné pour l’instant.
+        no_match: Aucun abonné ne correspond à « %{query} ».
+        statuses:
+          pending: En attente
+          confirmed: Confirmé
+          unsubscribed: Désabonné
+        columns:
+          email: E-mail
+          locale: Langue
+          status: Statut
+          source: Inscription depuis
+          subscribed_at: Inscription
+          recipients: Destinataires
+        heading: Newsletter
+        not_sent: Pas encore envoyée.
+        progress: 'Envois réussis : %{sent}, en échec : %{failed}, en attente : %{pending}.'
+        stalled:
+          one: "%{count} envoi est en attente depuis plus d’une heure (le worker s’est peut-être arrêté) : « Relancer les échecs » le renvoie."
+          other: "%{count} envois sont en attente depuis plus d’une heure (le worker s’est peut-être arrêté) : « Relancer les échecs » les renvoie."
+        retry: Relancer les échecs
+        retry_queued: Nouvelle tentative pour les envois en échec.
+        send: Envoyer…
+        send_blocked: 'L’envoi n’est pas encore possible : %{reasons}.'
+        blockers:
+          not_approved: l’annonce n’est pas approuvée
+          translations: une traduction est manquante ou obsolète (%{locales})
+          from: config.newsletter_from n’est pas défini
+          address: config.newsletter_address n’est pas défini
+          base_url: config.canonical_url n’est pas défini (les liens des e-mails doivent être absolus)
+        test: Envoyer un test à %{email}
+        test_locale: Langue
+        test_sent: Test envoyé à %{email} (%{language}).
+        test_failed: Le test n’a pas pu être envoyé (%{error}). Consultez le journal.
+        test_no_email: 'config.current_admin ne fournit aucune adresse e-mail : impossible d’envoyer un test.'
+        confirm_title: 'Envoyer la newsletter : %{title}'
+        recipients: Destinataires
+        recipients_none: Personne à qui l’envoyer pour l’instant.
+        recipients_error: Impossible de dresser la liste des destinataires (%{error}). Consultez le journal pour plus de détails.
+        confirm_help: Chaque destinataire reçoit l’e-mail une seule fois, dans sa langue. Un nouvel envoi ultérieur ne touche que les destinataires qui ne l’ont pas reçu.
+        confirm_resend_help: Les destinataires qui l’ont déjà reçu sont ignorés.
+        confirm_button:
+          one: Envoyer à %{count} destinataire
+          other: Envoyer à %{count} destinataires
+        queued: La newsletter est en cours d’envoi. Actualisez la page dans un instant.
+        back: Retour à l’annonce
+      announcements:
+        draft: Rédiger l’annonce de %{month}
+        drafted: Le brouillon de l’annonce est prêt.
+        nothing_to_announce: Ce mois-là ne compte encore aucune fonctionnalité ni aucun changement approuvé à annoncer.
+        publishing: Annonce
+        view_page: Voir la page publique
+        external: Publiée par votre application (config.announcements = :external).
+        announced: 'Votre application a été avertie (on_announcement_approved) : %{time}.'
+        waiting_for_translations: Votre application sera avertie dès que toutes les traductions seront à jour.
+        announcing: Notification de votre application…
+        not_approved: Approuvez l’annonce pour la publier et avertir votre application.
+        export: 'Exporter :'
+        plain_text: Texte brut
+        preview: Aperçu
+        notify_now: Avertir maintenant
+        notify_now_hint: Appelle le hook de votre application dès maintenant, sans attendre les traductions manquantes (l’anglais les remplace).
+        notify_queued: Votre application sera avertie dans un instant.
+      title: Administration Shiplog
+      nav:
+        drafts: Brouillons
+        board: Tableau de la feuille de route
+        sync: Synchronisation
+        areas: Domaines
+        newsletter: Newsletter
+      areas:
+        title: Domaines du produit
+        help: L’IA regroupe les entrées en domaines (%{max} au maximum) au moment de les reformuler. Les visiteurs peuvent filtrer les nouveautés par domaine dès que deux domaines comptent des entrées publiées.
+        detect: Détecter les domaines
+        recheck: Revoir les entrées non classées
+        recheck_help: Interroger de nouveau l’IA sur les entrées qu’elle a laissées sans domaine, par exemple après avoir renommé, fusionné ou ajouté des domaines.
+        no_rewriter: La détection nécessite config.rewriter, qui n’est pas défini.
+        last_detection: 'Dernière détection : %{time}, entrées classées : %{count}'
+        last_error: 'La dernière détection a échoué (%{time}) : %{error}'
+        detection_queued: Détection mise en file d’attente. Actualisez dans un instant.
+        translate_names: Traduire les noms
+        translate_names_help: Demander à l’IA les noms qui manquent dans certaines langues. Les noms existants, y compris ceux que vous avez modifiés, sont conservés.
+        no_locales: La traduction des noms nécessite config.locales, qui est vide.
+        no_rewriter_translate: La traduction des noms nécessite config.rewriter, qui n’est pas défini.
+        translation_queued:
+          one: Traduction en file d’attente pour %{count} domaine. Actualisez dans un instant.
+          other: Traduction en file d’attente pour %{count} domaines. Actualisez dans un instant.
+        empty: Aucun domaine pour l’instant. Lancez la détection pour en proposer à partir de vos entrées.
+        columns:
+          name: Nom
+          entries: Entrées
+          order: Ordre
+          merge: Fusionner avec
+        name_label: Nom
+        rename: Renommer
+        renamed: Domaine renommé.
+        move_up: Monter
+        move_down: Descendre
+        merge: Fusionner
+        merge_into: Fusionner avec
+        merged: 'Fusion effectuée : %{from} → %{into}.'
+        merge_target: Choisissez un autre domaine avec lequel fusionner.
+        merge_help: La fusion déplace les entrées vers l’autre domaine et supprime celui-ci. La suppression d’un domaine laisse ses entrées sans domaine.
+        delete: Supprimer
+        deleted: Domaine supprimé. Ses entrées n’ont plus de domaine.
+      entries:
+        title: Entrées
+        filters: Filtrer les entrées
+        all_kinds: Tous les types
+        empty: Aucune entrée ne correspond.
+        pagination: Pagination
+        older: Plus anciennes
+        newer: Plus récentes
+        saved: Entrée enregistrée.
+        approved: Entrée approuvée.
+        discarded: Entrée écartée.
+        restored: Entrée remise en brouillon.
+        invalid_transition: Cette action n’est pas disponible pour cette entrée dans son état actuel.
+        rewrite_queued: Reformulation en file d’attente. Actualisez dans un instant.
+        edit: Modifier
+        edit_title: 'Modifier : %{kind}'
+        approve: Approuver
+        discard: Écarter
+        restore: Restaurer
+        save: Enregistrer
+        regenerate: Régénérer
+        no_area: Aucun
+        area_gone: n’existe plus
+        regenerate_warning: La régénération dépublie cette entrée jusqu’à une nouvelle approbation.
+        source_changed: Le texte GitHub a changé depuis ce brouillon
+        entries_changed: Les entrées du mois ont changé depuis ce brouillon
+        rewrite_error: Échec de la reformulation
+        not_rewritten: Pas encore reformulée
+        public_text: Texte public
+        source: Source GitHub
+        back: Retour aux brouillons
+        images:
+          title: Captures d’écran
+          help: Affichées sous le texte dans les nouveautés (la première dans la liste, toutes sur la page de l’entrée). Elles sont reprises de l’issue ou de la pull request GitHub à la rédaction du brouillon ; vous pouvez aussi importer les vôtres.
+          empty: Aucune capture d’écran pour l’instant.
+          alt: Texte alternatif
+          alt_placeholder: Décrivez l’image (par défaut, le titre)
+          save_alt: Enregistrer le texte alternatif
+          remove: Retirer
+          move_up: Monter
+          move_down: Descendre
+          upload: Importer des images
+          upload_label: Images (PNG, JPEG, GIF ou WebP, 5 Mo maximum chacune)
+          none_selected: Choisissez au moins une image.
+          rejected: 'Images non ajoutées, seuls les formats PNG, JPEG, GIF et WebP jusqu’à 5 Mo et 10 000 pixels de côté sont acceptés : %{names}'
+          added:
+            one: Image ajoutée.
+            other: "%{count} images ajoutées."
+          alt_saved: Texte alternatif enregistré.
+          removed: Image retirée.
+          moved: Image déplacée.
+        translations:
+          title: Traductions
+          help: 'L’approbation d’une entrée lance sa traduction automatique, publiée avec le texte anglais. Une traduction que vous modifiez est conservée jusqu’à ce que le texte anglais change ; l’entrée est alors retraduite. Une traduction obsolète ou manquante n’est pas affichée : les visiteurs voient le texte anglais.'
+          not_approved: Les traductions sont rédigées à l’approbation de l’entrée.
+          missing: Manquante
+          stale: Obsolète
+          current: À jour
+          edited: Modifiée par un administrateur
+          retranslate: Retraduire
+          saved: Traduction enregistrée.
+          queued: Traduction en file d’attente. Actualisez dans un instant.
+          only_approved: Seules les entrées approuvées sont traduites.
+          no_rewriter: La traduction nécessite config.rewriter, qui n’est pas défini.
+        category_options:
+          feature: Nouvelle fonctionnalité
+          change: Amélioration
+        statuses:
+          draft: Brouillons
+          approved: Approuvées
+          discarded: Écartées
+        kinds:
+          roadmap: Feuille de route
+          feature: Fonctionnalité
+          change: Changement
+          announcement: Annonce
+        columns:
+          entry: Entrée
+          kind: Type
+          source: Source
+          actions: Actions
+        fields:
+          title: Titre
+          body: Texte
+          released_on: Date de sortie
+          category: Catégorie
+          area: Domaine
+          reason: Motif
+      board:
+        title: Tableau de la feuille de route
+        help: Faites glisser les cartes d’une colonne à l’autre pour les épingler et les réordonner. Sans JavaScript, utilisez le bouton « Déplacer » de chaque carte.
+        updated: Tableau mis à jour.
+        not_approved: Non approuvée
+        pinned: Épinglée
+        move_to: Déplacer vers
+        move: Déplacer
+        unpin: Désépingler
+      sync:
+        title: État de la synchronisation
+        queued: Synchronisation en file d’attente.
+        webhook_secret_missing: 'Le secret du webhook n’est pas configuré : les webhooks GitHub sont donc rejetés.'
+        github_token_missing: 'Le jeton GitHub n’est pas configuré : la synchronisation ne peut donc pas s’exécuter.'
+        sync_now: Synchroniser maintenant
+        sync_and_scan: Synchroniser et rechercher les changements
+        repositories: Dépôts
+        no_repositories: Aucun dépôt n’est configuré.
+        repository: Dépôt
+        synced_at: Dernière synchronisation
+        changes_scanned_at: Changements analysés
+        last_error: Dernière erreur
+        never: Jamais
+        deliveries: Livraisons de webhooks récentes
+        no_deliveries: Aucune livraison pour l’instant.
+        event: Événement
+        action: Action
+        received_at: Reçue
+        processed_at: Traitée
+        error: Erreur

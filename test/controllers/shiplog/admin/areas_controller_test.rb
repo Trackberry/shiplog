@@ -263,8 +263,8 @@ class Shiplog::Admin::AreasControllerTest < ActionDispatch::IntegrationTest
 
   test "the new admin strings fall back to English defaults under a locale without translations" do
     I18n.backend.eager_load!
-    new_keys = /translation missing: fr\.shiplog\.admin\.(areas|nav\.areas|entries\.(no_area|fields\.area))/i
-    with_extra_locale(:fr) do
+    new_keys = /translation missing: it\.shiplog\.admin\.(areas|nav\.areas|entries\.(no_area|fields\.area))/i
+    with_extra_locale(:it) do
       get "#{ADMIN}/areas"
       assert_response :ok
       assert_no_match(new_keys, response.body)
@@ -290,13 +290,13 @@ class Shiplog::Admin::AreasControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "shows a small field per configured locale for each area, and the Translate names button" do
-    Shiplog.config.locales = [ :es, :fr ]
+    Shiplog.config.locales = [ :es, :it ]
     @billing.update_columns(name_translations: { "es" => "Facturacion" })
     get "#{ADMIN}/areas"
 
     assert_select "tr.shiplog-area-row", 3
     assert_select "tr#shiplog-area-#{@billing.id} input[name='area[name_translations][es]'][value=?][lang=es]", "Facturacion"
-    assert_select "tr#shiplog-area-#{@billing.id} input[name='area[name_translations][fr]']"
+    assert_select "tr#shiplog-area-#{@billing.id} input[name='area[name_translations][it]']"
     assert_select "input[name^='area[name_translations]']", 6
     assert_select "form[action=?] button", "#{ADMIN}/areas/translation", text: "Translate names"
   end
@@ -371,8 +371,8 @@ class Shiplog::Admin::AreasControllerTest < ActionDispatch::IntegrationTest
   test "the translation texts have English defaults under a locale without translations (no translation_missing)" do
     Shiplog.config.locales = [ :es ]
     Shiplog.config.rewriter = ->(_prompt) { "{}" }
-    missing = /translation[ _]missing: fr\.shiplog\.admin\.areas/i
-    with_extra_locale(:fr) do
+    missing = /translation[ _]missing: it\.shiplog\.admin\.areas/i
+    with_extra_locale(:it) do
       get "#{ADMIN}/areas"
       assert_no_match(missing, response.body)
       assert_select "form[action=?] button", "#{ADMIN}/areas/translation", text: "Translate names"

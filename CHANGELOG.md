@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- French texts: `config/locales/fr.yml` (formal "vous") translates every `shiplog.*` key, public and admin, with its month names and date order (`2 octobre 2026`). A host with `fr` in `I18n.available_locales` gets them with no setup; override any key in your own locale files.
+
+### Upgrading
+
+- A host that already ships its own `fr` `shiplog.*` texts keeps them (the host's locale files load after the engine's). A host whose app has `fr` available but relied on Shiplog showing English there now sees French.
+
 ## 0.5.0 (2026-11-24)
 
 ### Added

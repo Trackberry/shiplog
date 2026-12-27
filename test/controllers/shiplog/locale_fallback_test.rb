@@ -1,6 +1,6 @@
 require "test_helper"
 
-# A host whose locale has no Shiplog translations (e.g. fr) gets English, not translation-missing spans.
+# A host whose locale has no Shiplog translations (e.g. it) gets English, not translation-missing spans.
 class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
   NEW_KEYS = /shiplog\.(switcher\.|roadmap\.(parts|shipped_heading|shipped_date_format|full_changelog|suggest))/
 
@@ -15,10 +15,10 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
     Shiplog.config.feedback_path = "/feedback"
   end
 
-  # French with Rails' month names only: a host locale that has no Shiplog translations.
+  # Italian with Rails' month names only: a host locale that has no Shiplog translations.
   def in_french
-    with_extra_locale(:fr) do
-      I18n.backend.store_translations(:fr, date: { month_names: [ nil ] + %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] })
+    with_extra_locale(:it) do
+      I18n.backend.store_translations(:it, date: { month_names: [ nil ] + %w[gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre] })
       yield
     end
   end
@@ -36,7 +36,7 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
       assert_select ".shiplog-card__meta", text: /Includes 3 parts/
       assert_select "h2", text: "Recently shipped"
       assert_select "a", text: "See the full changelog"
-      assert_select "time.shiplog-shipped__date", text: "1 octobre"
+      assert_select "time.shiplog-shipped__date", text: "1 ottobre"
       assert_select "a", text: "Suggest a feature"
     end
   end

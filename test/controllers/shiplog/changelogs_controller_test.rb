@@ -153,8 +153,8 @@ class Shiplog::ChangelogsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "a host locale without date.formats.long still renders the changelog" do
-    with_extra_locale(:fr) do
-      I18n.backend.store_translations(:fr, shiplog: { date_format: "%d/%m/%Y" })
+    with_extra_locale(:it) do
+      I18n.backend.store_translations(:it, shiplog: { date_format: "%d/%m/%Y" })
       get "/changelog"
       assert_response :ok
       assert_select "time.shiplog-entry__date", text: /\d\d\/\d\d\/2026/
@@ -162,23 +162,23 @@ class Shiplog::ChangelogsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "a host locale without any shiplog translations falls back to the default date format" do
-    with_extra_locale(:fr) do
+    with_extra_locale(:it) do
       get "/changelog"
       assert_response :ok
     end
   end
 
   test "with_extra_locale restores the I18n backend" do
-    with_extra_locale(:fr) { I18n.backend.store_translations(:fr, shiplog: { date_format: "%d" }) }
-    assert_not_includes I18n.available_locales, :fr
-    with_extra_locale(:fr) { assert_equal "unset", I18n.t("shiplog.date_format", default: "unset") }
+    with_extra_locale(:it) { I18n.backend.store_translations(:it, shiplog: { date_format: "%d" }) }
+    assert_not_includes I18n.available_locales, :it
+    with_extra_locale(:it) { assert_equal "unset", I18n.t("shiplog.date_format", default: "unset") }
     assert_equal "%-d %B %Y", I18n.t("shiplog.date_format")
   end
 
   test "ETag differs per locale" do
     get "/changelog"
     english = response.headers["ETag"]
-    with_extra_locale(:fr) { get "/changelog" }
+    with_extra_locale(:it) { get "/changelog" }
     assert_not_equal english, response.headers["ETag"]
   end
 

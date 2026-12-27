@@ -122,8 +122,8 @@ class Shiplog::ChangelogEntriesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "pages render without translation-missing text under another locale" do
-    with_extra_locale(:fr) do
-      I18n.backend.store_translations(:fr, date: { month_names: [ nil ] + %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] })
+    with_extra_locale(:it) do
+      I18n.backend.store_translations(:it, date: { month_names: [ nil ] + %w[gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre] })
       publish("Older thing", Date.new(2026, 9, 1))
       get "/changelog/dark-mode"
       assert_response :ok
