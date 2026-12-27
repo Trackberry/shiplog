@@ -253,8 +253,8 @@ class Shiplog::ChangelogAreasTest < ActionDispatch::IntegrationTest
 
   test "the page renders under a locale without translations, with no translation-missing text" do
     I18n.backend.eager_load!
-    with_extra_locale(:fr) do
-      I18n.backend.store_translations(:fr, date: { month_names: [ nil ] + %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] })
+    with_extra_locale(:it) do
+      I18n.backend.store_translations(:it, date: { month_names: [ nil ] + %w[gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre] })
       get "/changelog"
 
       assert_response :ok

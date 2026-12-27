@@ -18,8 +18,8 @@ class Shiplog::LocalesTest < ActiveSupport::TestCase
 
   def plural?(value) = value.is_a?(Hash) && value.key?("other")
 
-  test "Shiplog ships es, de and nl" do
-    assert_equal %w[de es nl], LOCALES
+  test "Shiplog ships es, de, nl and fr" do
+    assert_equal %w[de es fr nl], LOCALES
   end
 
   LOCALES.each do |locale|
@@ -104,6 +104,16 @@ class Shiplog::LocalesTest < ActiveSupport::TestCase
       assert_equal "Bestaat uit 3 onderdelen", I18n.t("shiplog.roadmap.parts", count: 3)
       assert_equal "1 oktober 2026", I18n.l(Date.new(2026, 10, 1), format: I18n.t("shiplog.date_format"))
       assert_equal "maart 2026", Shiplog::Period.month_name(Date.new(2026, 3, 1), locale: :nl)
+    end
+  end
+
+  test "the French texts are really translated and render without translation-missing" do
+    I18n.with_locale(:fr) do
+      assert_equal "Feuille de route", I18n.t("shiplog.roadmap.title")
+      assert_equal "Comprend 3 parties", I18n.t("shiplog.roadmap.parts", count: 3)
+      assert_equal "Catégorie", Shiplog::Entry.human_attribute_name(:changelog_kind)
+      assert_equal "2 octobre 2026", I18n.l(Date.new(2026, 10, 2), format: I18n.t("shiplog.date_format"))
+      assert_equal "mars 2026", Shiplog::Period.month_name(Date.new(2026, 3, 1), locale: :fr)
     end
   end
 

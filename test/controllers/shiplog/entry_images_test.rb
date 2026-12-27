@@ -198,8 +198,8 @@ class Shiplog::EntryImagesTest < ActionDispatch::IntegrationTest
   end
 
   test "no translation is missing under a host locale without Shiplog translations" do
-    with_extra_locale(:fr) do
-      I18n.backend.store_translations(:fr, date: { month_names: [ nil ] + %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] })
+    with_extra_locale(:it) do
+      I18n.backend.store_translations(:it, date: { month_names: [ nil ] + %w[gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre] })
       [ "/changelog", "/changelog/dark-mode", "/changelog.atom", "/admin/shiplog/entries/#{shiplog_entries(:csv_change_draft).id}/edit" ].each do |path|
         get path
         assert_response :ok, path

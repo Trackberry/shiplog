@@ -210,15 +210,15 @@ class Shiplog::ChangelogSearchTest < ActionDispatch::IntegrationTest
   # Other keys (title, categories) have no defaults in 0.2.0 and are not this feature's concern.
   test "renders under a locale without translations, in English" do
     I18n.backend.eager_load!
-    with_extra_locale(:fr) do
-      I18n.backend.store_translations(:fr, date: { month_names: [ nil ] + %w[janvier février mars avril mai juin juillet août septembre octobre novembre décembre] })
+    with_extra_locale(:it) do
+      I18n.backend.store_translations(:it, date: { month_names: [ nil ] + %w[gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre] })
       get "/changelog", params: { q: "csv" }
       assert_response :ok
-      assert_no_match(/translation missing: fr\.shiplog\.changelog\.search/i, response.body)
+      assert_no_match(/translation missing: it\.shiplog\.changelog\.search/i, response.body)
       assert_select ".shiplog-search__summary", text: /1 result for “csv”/
       assert_select "button.shiplog-search__button", text: "Search"
       get "/changelog", params: { q: "zzz" }
-      assert_no_match(/translation missing: fr\.shiplog\.changelog\.search/i, response.body)
+      assert_no_match(/translation missing: it\.shiplog\.changelog\.search/i, response.body)
       assert_select ".shiplog-search__empty", text: /No entries match/
     end
   end
