@@ -16,7 +16,7 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
   end
 
   # Italian with Rails' month names only: a host locale that has no Shiplog translations.
-  def in_french
+  def in_italian
     with_extra_locale(:it) do
       I18n.backend.store_translations(:it, date: { month_names: [ nil ] + %w[gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre] })
       yield
@@ -26,7 +26,7 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
   def missing_new_keys(body) = body.scan(/translation missing: ([^"']+)/i).flatten.grep(NEW_KEYS)
 
   test "the roadmap falls back to English defaults for the new keys" do
-    in_french do
+    in_italian do
       get "/roadmap"
 
       assert_response :ok
@@ -42,7 +42,7 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
   end
 
   test "the changelog falls back to English defaults for the switcher" do
-    in_french do
+    in_italian do
       get "/changelog"
 
       assert_empty missing_new_keys(response.body)
@@ -82,7 +82,7 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
     Shiplog::Entry.where(slug: "bulk-2").update_all(area_id: Shiplog::Area.find_by!(slug: "search").id)
     Shiplog.config.product_name = "Acme"
 
-    in_french do
+    in_italian do
       [ "/roadmap", "/changelog", "/changelog?page=2", "/changelog?q=bulk", "/changelog?area=billing", "/changelog?q=zzzz",
         "/changelog/dark-mode", "/changelog/bulk-10", "/changelog.atom" ].each do |path|
         get path
@@ -94,7 +94,7 @@ class Shiplog::LocaleFallbackTest < ActionDispatch::IntegrationTest
 
   test "the roadmap's empty columns and the feed's default title fall back to English" do
     Shiplog::Entry.roadmap.delete_all
-    in_french do
+    in_italian do
       get "/roadmap"
       assert_no_match(/translation[_ ]missing/i, response.body)
       assert_select ".shiplog-column__empty", text: "Nothing here yet", minimum: 1

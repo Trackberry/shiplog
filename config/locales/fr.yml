@@ -61,13 +61,13 @@ fr:
       newer: "← Plus récente : %{title}"
       older: 'Plus ancienne : %{title} →'
     announcements:
-      read: Lire le bilan de %{month}
+      read: "Lire le bilan : %{month}"
       back: "← Retour aux nouveautés"
       skeleton:
         features: Nouveautés
         also_improved: Également améliorés
     feed:
-      title_with_product: Nouveautés de %{product}
+      title_with_product: Nouveautés %{product}
       link_title: Nouveautés (Atom)
       subscribe: S’abonner (Atom)
     newsletter:
@@ -126,12 +126,12 @@ fr:
         view_in_browser: Voir dans le navigateur
         changelog_button: Voir toutes les nouveautés
         highlight_button: Voir comment ça marche
-        reason: Vous recevez cet e-mail parce que vous avez souscrit au bilan mensuel de %{product}.
+        reason: Vous recevez cet e-mail parce que vous avez souscrit au bilan mensuel %{product}.
         unsubscribe: Se désabonner
         preferences: Préférences
-        confirm_subject: Confirmez votre abonnement à la newsletter de %{product}
+        confirm_subject: Confirmez votre abonnement à la newsletter %{product}
         confirm_heading: Encore une étape
-        confirm_intro: Confirmez que vous souhaitez recevoir le bilan mensuel de %{product} à l’adresse %{email}.
+        confirm_intro: Confirmez que vous souhaitez recevoir le bilan mensuel %{product} à l’adresse %{email}.
         confirm_button: Confirmer mon abonnement
         confirm_expiry: 'Le lien est valable 7 jours. Si vous n’êtes pas à l’origine de cette demande, ignorez cet e-mail : rien n’est envoyé sans confirmation.'
         confirm_link_text: 'Ou copiez ce lien :'
@@ -192,7 +192,7 @@ fr:
         queued: La newsletter est en cours d’envoi. Actualisez la page dans un instant.
         back: Retour à l’annonce
       announcements:
-        draft: Rédiger l’annonce de %{month}
+        draft: "Rédiger l’annonce : %{month}"
         drafted: Le brouillon de l’annonce est prêt.
         nothing_to_announce: Ce mois-là ne compte encore aucune fonctionnalité ni aucun changement approuvé à annoncer.
         publishing: Annonce
@@ -237,16 +237,16 @@ fr:
           name: Nom
           entries: Entrées
           order: Ordre
-          merge: Fusionner avec
+          merge: Fusionner dans
         name_label: Nom
         rename: Renommer
         renamed: Domaine renommé.
         move_up: Monter
         move_down: Descendre
         merge: Fusionner
-        merge_into: Fusionner avec
+        merge_into: Fusionner dans
         merged: 'Fusion effectuée : %{from} → %{into}.'
-        merge_target: Choisissez un autre domaine avec lequel fusionner.
+        merge_target: Choisissez un autre domaine dans lequel fusionner.
         merge_help: La fusion déplace les entrées vers l’autre domaine et supprime celui-ci. La suppression d’un domaine laisse ses entrées sans domaine.
         delete: Supprimer
         deleted: Domaine supprimé. Ses entrées n’ont plus de domaine.
@@ -292,9 +292,9 @@ fr:
           move_up: Monter
           move_down: Descendre
           upload: Importer des images
-          upload_label: Images (PNG, JPEG, GIF ou WebP, 5 Mo maximum chacune)
+          upload_label: Images (PNG, JPEG, GIF ou WebP, 5 Mo maximum chacune)
           none_selected: Choisissez au moins une image.
-          rejected: 'Images non ajoutées, seuls les formats PNG, JPEG, GIF et WebP jusqu’à 5 Mo et 10 000 pixels de côté sont acceptés : %{names}'
+          rejected: 'Images non ajoutées, seuls les formats PNG, JPEG, GIF et WebP jusqu’à 5 Mo et 10 000 pixels de côté sont acceptés : %{names}'
           added:
             one: Image ajoutée.
             other: "%{count} images ajoutées."
